@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضیاء عربی و اردو لغت</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6048">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2b24;--main:#1f6048;--gold:#c8962e}
+@media (prefers-color-scheme:dark){:root{--bg:#101814;--card:#1b2721;--ink:#eef2ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",serif}
+header{background:linear-gradient(135deg,#1f6048,#0f3a2b);color:#fff;text-align:center;padding:22px 16px 26px;border-radius:0 0 24px 24px}
+h1{margin:0 0 14px;font-size:28px}
+input{width:100%;padding:13px 18px;font-size:19px;border:0;border-radius:30px;background:#fff;color:#1d2b24}
+main{padding:14px;max-width:600px;margin:auto}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+button{font:inherit;cursor:pointer}
+#tabs button{white-space:nowrap;padding:6px 16px;border-radius:20px;border:1px solid var(--main);background:var(--card);color:var(--ink)}
+#tabs button.on{background:var(--main);color:#fff}
+.day,.w{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:10px;box-shadow:0 2px 6px #0002}
+.day{border:2px solid var(--gold);text-align:center;font-size:22px}
+.w{display:flex;align-items:center;gap:12px;font-size:21px}
+.w b{font-size:28px;color:var(--gold)}
+.w span{flex:1}
+.star{background:none;border:0;font-size:26px;color:var(--gold)}
+.send{background:var(--main);color:#fff;border:0;border-radius:20px;padding:8px 18px}
+</style>
+</head>
+<body dir="rtl">
+<header>
+<h1>ضیاء عربی و اردو لغت</h1>
+<input id="q" placeholder="🔍 عربی یا اردو لفظ لکھیں">
+</header>
+<main>
+<div id="tabs"></div>
+<div class="day" id="day"></div>
+<div id="list"></div>
+</main>
+<script>
+// Naya lafz: ["عربی","اردو","قسم"],
+const words = [
+["كتاب","کتاب","تعلیم"],["قلم","قلم","تعلیم"],["مدرسة","مدرسہ، اسکول","تعلیم"],["معلم","استاد","تعلیم"],["علم","علم","تعلیم"],
+["بيت","گھر","گھر"],["باب","دروازہ","گھر"],["نافذة","کھڑکی","گھر"],["سرير","پلنگ","گھر"],["ماء","پانی","گھر"],["خبز","روٹی","گھر"],
+["شمس","سورج","قدرت"],["قمر","چاند","قدرت"],["شجرة","درخت","قدرت"],["بحر","سمندر","قدرت"],["جبل","پہاڑ","قدرت"],["مطر","بارش","قدرت"],
+["ولد","لڑکا","لوگ"],["بنت","لڑکی","لوگ"],["أب","باپ","لوگ"],["أم","ماں","لوگ"],["أخ","بھائی","لوگ"],["أخت","بہن","لوگ"]
+];
+const clean = s => s.replace(/[ً-ْٰ]/g,"")
+  .replace(/[أإآ]/g,"ا").replace(/[كک]/g,"ك").replace(/[يىی]/g,"ي")
+  .replace(/[ہهة]/g,"ه").trim();
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSe5qfi27x342Vz-bvY6CdGeB7UVt8o-qf9QC7Hlg7exlaGrjw/formResponse";
+async function send(btn){
+  const word = $("q").value.trim();
+  if (!word) return;
+  btn.disabled = true;
+  try {
+    await fetch(FORM, {method:"POST", mode:"no-cors", body:new URLSearchParams({"entry.1499351968": word})});
+    btn.textContent = "✓ شکریہ";
+  } catch(e) {
+    btn.disabled = false;
+    btn.textContent = "انٹرنیٹ چیک کریں";
+  }
+}
+const $ = id => document.getElementById(id);
+let fav = [], tab = "سب";
+try { fav = JSON.parse(localStorage.getItem("fav")) || []; } catch(e) {}
+function show(){
+  const t = clean($("q").value);
+  $("tabs").innerHTML = ["سب","★ پسندیدہ",...new Set(words.map(w=>w[2]))]
+    .map(c => `<button class="${c===tab?"on":""}" data-tab="${c}">${c}</button>`).join("");
+  const found = words.filter(([a,u,c]) =>
+    (tab==="سب" || c===tab || (tab==="★ پسندیدہ" && fav.includes(a))) &&
+    (clean(a).includes(t) || clean(u).includes(t)));
+  $("list").innerHTML = found.map(([a,u]) =>
+    `<div class="w"><b lang="ar">${a}</b><span>${u}</span><button class="star" data-fav="${a}">${fav.includes(a)?"★":"☆"}</button></div>`
+  ).join("") || '<div class="w"><span>کوئی لفظ نہیں ملا</span>' + (t && tab==="سب" ? '<button class="send" id="send">یہ لفظ بھیجیں</button>' : '') + '</div>';
+}
+const d = words[Math.floor(Date.now()/86400000) % words.length];
+$("day").textContent = `آج کا لفظ: ${d[0]} = ${d[1]}`;
+$("q").addEventListener("input", show);
+document.addEventListener("click", e => {
+  if (e.target.id === "send") return send(e.target);
+  const {tab: c, fav: f} = e.target.dataset;
+  if (c) tab = c;
+  if (f) {
+    fav = fav.includes(f) ? fav.filter(x=>x!==f) : [...fav, f];
+    try { localStorage.setItem("fav", JSON.stringify(fav)); } catch(e) {}
+  }
+  if (c || f) show();
+});
+show();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
