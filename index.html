@@ -7,88 +7,458 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1f6048">
 <style>
-:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2b24;--main:#1f6048;--gold:#c8962e}
-@media (prefers-color-scheme:dark){:root{--bg:#101814;--card:#1b2721;--ink:#eef2ee}}
+:root{--bg:#f6f4ee;--card:#ffffff;--ink:#1d2b24;--main:#1f6048;--gold:#c8962e;--goldtext:#8a5a00;--muted:#56665e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101814;--card:#1b2721;--ink:#eef2ee;--main:#2f8a68;--gold:#c8962e;--goldtext:#e0b04a;--muted:#a9b8ae}}
+:root[data-theme="dark"]{--bg:#101814;--card:#1b2721;--ink:#eef2ee;--main:#2f8a68;--gold:#c8962e;--goldtext:#e0b04a;--muted:#a9b8ae}
+html{font-size:calc(16px * var(--fs,1))}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",serif}
-header{background:linear-gradient(135deg,#1f6048,#0f3a2b);color:#fff;text-align:center;padding:22px 16px 26px;border-radius:0 0 24px 24px}
-h1{margin:0 0 14px;font-size:28px}
-input{width:100%;padding:13px 18px;font-size:19px;border:0;border-radius:30px;background:#fff;color:#1d2b24}
-main{padding:14px;max-width:600px;margin:auto}
-#tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-button{font:inherit;cursor:pointer}
-#tabs button{white-space:nowrap;padding:6px 16px;border-radius:20px;border:1px solid var(--main);background:var(--card);color:var(--ink)}
-#tabs button.on{background:var(--main);color:#fff}
-.day,.w{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:10px;box-shadow:0 2px 6px #0002}
-.day{border:2px solid var(--gold);text-align:center;font-size:22px}
-.w{display:flex;align-items:center;gap:12px;font-size:21px}
-.w b{font-size:28px;color:var(--gold)}
-.w span{flex:1}
-.star{background:none;border:0;font-size:26px;color:var(--gold)}
-.send{background:var(--main);color:#fff;border:0;border-radius:20px;padding:8px 18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1rem}
+header{background:linear-gradient(135deg,#1f6048,#0f3a2b);color:#fff;text-align:center;padding:1.2rem 1rem 1.2rem;border-radius:0 0 1.5rem 1.5rem}
+h1{margin:0 0 .8rem;font-size:1.7rem}
+#q{width:100%;padding:.8rem 1.1rem;font-size:1.2rem;border:0;border-radius:2rem;background:#fff;color:#1d2b24;font-family:inherit}
+.row{display:flex;gap:.5rem;margin-top:.6rem}
+.row button{flex:1;padding:.45rem;border-radius:1.2rem;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-size:1rem;cursor:pointer}
+.row button.on{background:#fff;color:#1f6048;font-weight:bold}
+.row.fs{justify-content:center}
+.row.fs button{flex:0 0 3.5rem}
+main{padding:.9rem;max-width:600px;margin:auto}
+.chips,.tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;align-items:center}
+.lbl{font-size:.9rem;color:var(--muted);white-space:nowrap}
+.chip,.tabs button{white-space:nowrap;font:inherit;border-radius:1.2rem;border:1px solid var(--main);background:var(--card);color:var(--ink);padding:.35rem .9rem;cursor:pointer}
+.tabs button.on{background:var(--main);color:#fff}
+.day{background:var(--card);border:2px solid var(--gold);border-radius:.9rem;text-align:center;font-size:1.25rem;padding:.7rem;margin:.6rem 0}
+.card{background:var(--card);border-radius:.9rem;padding:.8rem 1rem;margin-top:.6rem;box-shadow:0 2px 6px #0002}
+.top{display:flex;align-items:flex-start;gap:.6rem}
+.txt{flex:1}
+.gold{color:var(--goldtext);font-size:1.9rem;font-weight:bold}
+.ans{color:var(--ink);font-size:1.6rem;font-weight:bold}
+.pl{color:var(--goldtext);font-size:.7em;font-weight:bold;margin-inline-start:.2rem}
+.jm{color:var(--ink);font-size:.9em;font-weight:normal;margin-inline-start:.3rem}
+.mean{font-size:1.25rem;color:var(--ink);margin-top:.2rem}
+.meta{font-size:.92rem;color:var(--muted);margin-top:.2rem}
+.note{font-size:.95rem;color:var(--muted);margin-top:.35rem}
+.syn{margin-top:.5rem;font-size:.95rem;color:var(--muted)}
+.syn .chip{font-size:1rem;padding:.15rem .7rem;margin:.1rem}
+.star{background:none;border:0;font-size:1.6rem;color:var(--gold);cursor:pointer;padding:0 .2rem}
+.ar{border-top:1px dashed #8886;margin-top:.6rem;padding-top:.5rem}
+.nf{font-size:1.15rem;text-align:center}
+.send{background:var(--main);color:#fff;border:0;border-radius:1.2rem;padding:.5rem 1.1rem;font:inherit;font-size:1.05rem;cursor:pointer;margin-top:.6rem}
+header{position:relative}
+.dots{position:absolute;top:.8rem;left:.8rem;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer;line-height:1;padding:.1rem .5rem}
+.menu{position:absolute;top:3.2rem;left:.8rem;z-index:5;flex-direction:column;gap:.4rem;background:var(--card);border-radius:.8rem;padding:.5rem;box-shadow:0 4px 14px #0004}
+.menu button{font:inherit;font-size:1rem;padding:.5rem .9rem;border-radius:.6rem;border:1px solid var(--main);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+footer{font-size:.85rem;color:var(--muted);text-align:center;padding:1rem .5rem 2rem}
 </style>
 </head>
 <body dir="rtl">
 <header>
+<button id="menuBtn" class="dots" aria-label="مینو">⋮</button>
+<div id="menu" class="menu" style="display:none"><button data-fs="-1">A−</button><button data-fs="1">A+</button><button id="fbBtn">📝 رائے</button></div>
 <h1>ضیاء عربی و اردو لغت</h1>
-<input id="q" placeholder="🔍 عربی یا اردو لفظ لکھیں">
+<input id="q" type="search" lang="ur" dir="rtl" autocomplete="off" enterkeyhint="search" placeholder="🔍 لفظ لکھیں">
+<div class="row" id="dir"></div>
 </header>
 <main>
-<div id="tabs"></div>
+<div class="card" id="fbBox" style="display:none"><div class="gold" style="font-size:1.3rem">اپنی رائے لکھیں</div>
+<textarea id="fbText" rows="4" style="width:100%;margin-top:.5rem;padding:.6rem;font:inherit;font-size:1.1rem;border-radius:.6rem;border:1px solid var(--muted);background:var(--bg);color:var(--ink)"></textarea>
+<button class="send" id="fbSend">رائے بھیجیں</button></div>
+<div class="chips" id="recent"></div>
+<div class="tabs" id="tabs"></div>
 <div class="day" id="day"></div>
 <div id="list"></div>
+<footer>یہ لغت ابھی ابتدائی ہے۔ کچھ معلومات (حرکات، جڑ، جمع) کی تصدیق باقی ہے۔</footer>
 </main>
 <script>
-// Naya lafz: ["عربی","اردو","قسم"],
+// [عربی, اردو (؛ سے الگ), قسم, وضاحت, جڑ, جمع, قسم کا نام]
 const words = [
-["كتاب","کتاب","تعلیم"],["قلم","قلم","تعلیم"],["مدرسة","مدرسہ، اسکول","تعلیم"],["معلم","استاد","تعلیم"],["علم","علم","تعلیم"],
-["بيت","گھر","گھر"],["باب","دروازہ","گھر"],["نافذة","کھڑکی","گھر"],["سرير","پلنگ","گھر"],["ماء","پانی","گھر"],["خبز","روٹی","گھر"],
-["شمس","سورج","قدرت"],["قمر","چاند","قدرت"],["شجرة","درخت","قدرت"],["بحر","سمندر","قدرت"],["جبل","پہاڑ","قدرت"],["مطر","بارش","قدرت"],
-["ولد","لڑکا","لوگ"],["بنت","لڑکی","لوگ"],["أب","باپ","لوگ"],["أم","ماں","لوگ"],["أخ","بھائی","لوگ"],["أخت","بہن","لوگ"]
+["كِتَاب","کتاب","تعلیم","","ك ت ب","كُتُب","اسم"],
+["قَلَم","قلم","تعلیم","","ق ل م","أَقْلَام","اسم"],
+["مَدْرَسَة","مدرسہ؛ اسکول","تعلیم","","د ر س","مَدَارِس","اسم"],
+["مُعَلِّم","استاد","تعلیم","","ع ل م","مُعَلِّمُون","اسم"],
+["عِلْم","علم","تعلیم","","ع ل م","عُلُوم","اسم"],
+["بَيْت","گھر","گھر","","ب ي ت","بُيُوت","اسم"],
+["بَاب","دروازہ","گھر","","ب و ب","أَبْوَاب","اسم"],
+["نَافِذَة","کھڑکی","گھر","عام طور پر عمارت یا گاڑی کی کھڑکی","ن ف ذ","نَوَافِذ","اسم"],
+["شُبَّاك","کھڑکی؛ ٹکٹ کھڑکی","گھر","جالی یا سلاخوں والی کھڑکی؛ ٹکٹ دینے کی کھڑکی (شباك التذاكر)","ش ب ك","شَبَابِيك","اسم"],
+["سَرِير","پلنگ","گھر","","س ر ر","أَسِرَّة","اسم"],
+["مَاء","پانی","گھر","","م و ه","مِيَاه","اسم"],
+["خُبْز","روٹی","گھر","","خ ب ز","—","اسم"],
+["شَمْس","سورج","قدرت","","ش م س","شُمُوس","اسم"],
+["قَمَر","چاند","قدرت","","ق م ر","أَقْمَار","اسم"],
+["شَجَرَة","درخت","قدرت","","ش ج ر","أَشْجَار","اسم"],
+["بَحْر","سمندر","قدرت","","ب ح ر","بِحَار","اسم"],
+["جَبَل","پہاڑ","قدرت","","ج ب ل","جِبَال","اسم"],
+["مَطَر","بارش","قدرت","","م ط ر","أَمْطَار","اسم"],
+["وَلَد","لڑکا","لوگ","","و ل د","أَوْلَاد","اسم"],
+["بِنْت","لڑکی","لوگ","","ب ن ت","بَنَات","اسم"],
+["أَب","باپ","لوگ","","أ ب و","آبَاء","اسم"],
+["أُم","ماں","لوگ","","أ م م","أُمَّهَات","اسم"],
+["أَخ","بھائی","لوگ","","أ خ و","إِخْوَة","اسم"],
+["أُخْت","بہن","لوگ","","أ خ و","أَخَوَات","اسم"],
+["عَيْن","آنکھ؛ چشمہ؛ جاسوس","جسم","ایک ہی لفظ کے کئی معنی: آنکھ، پانی کا چشمہ، اور جاسوس","ع ي ن","عُيُون","اسم"],
+
+["أَسَد","شیر","جانور","","أ س د","أُسُود","اسم"],
+["نَمِر","تیندوا","جانور","فصیح عربی میں تیندوا؛ ببر کے لیے فصیح لفظ بَبْر ہے","ن م ر","نُمُور","اسم"],
+["ذِئْب","بھیڑیا","جانور","","ذ ئ ب","ذِئَاب","اسم"],
+["ثَعْلَب","لومڑی","جانور","","ث ع ل ب","ثَعَالِب","اسم"],
+["فِيل","ہاتھی","جانور","","ف ي ل","أَفْيَال","اسم"],
+["جَمَل","اونٹ","جانور","","ج م ل","جِمَال","اسم"],
+["حِصَان","گھوڑا","جانور","","ح ص ن","خُيُول","اسم"],
+["حِمَار","گدھا","جانور","","ح م ر","حَمِير","اسم"],
+["بَقَرَة","گائے","جانور","","ب ق ر","—","اسم"],
+["ثَوْر","بیل","جانور","","ث و ر","ثِيرَان","اسم"],
+["غَنَم","بھیڑ بکریاں","جانور","اجتماعی لفظ","غ ن م","أَغْنَام","اسم"],
+["خَرُوف","بھیڑ کا بچہ","جانور","","خ ر ف","خِرْفَان","اسم"],
+["مَاعِز","بکری","جانور","اجتماعی لفظ","م ع ز","مَعَز","اسم"],
+["كَلْب","کتا","جانور","","ك ل ب","كِلَاب","اسم"],
+["قِطَّة","بلی","جانور","","ق ط ط","قِطَط","اسم"],
+["أَرْنَب","خرگوش","جانور","","ر ن ب","أَرَانِب","اسم"],
+["فَأْر","چوہا","جانور","","ف أ ر","فِئْرَان","اسم"],
+["قِرْد","بندر","جانور","","ق ر د","قِرَدَة","اسم"],
+["غَزَال","ہرن","جانور","","غ ز ل","غِزْلَان","اسم"],
+["دُبّ","ریچھ","جانور","","د ب ب","—","اسم"],
+["زَرَافَة","زرافہ","جانور","","ز ر ف","زَرَافَات","اسم"],
+["تِمْسَاح","مگرمچھ","جانور","","ت م س ح","تَمَاسِيح","اسم"],
+["ثُعْبَان","سانپ","جانور","","ث ع ب ن","ثَعَابِين","اسم"],
+["حَيَّة","سانپ","جانور","","ح ي ي","حَيَّات","اسم"],
+["عَقْرَب","بچھو","جانور","","ع ق ر ب","عَقَارِب","اسم"],
+["نَمْل","چیونٹی","جانور","اجتماعی لفظ","ن م ل","—","اسم"],
+["نَحْلَة","شہد کی مکھی","جانور","","ن ح ل","نَحْل","اسم"],
+["ذُبَابَة","مکھی","جانور","","ذ ب ب","ذُبَاب","اسم"],
+["بَعُوضَة","مچھر","جانور","","ب ع ض","بَعُوض","اسم"],
+["عُصْفُور","چڑیا","جانور","","ع ص ف","عَصَافِير","اسم"],
+["حَمَامَة","کبوتر","جانور","","ح م م","حَمَام","اسم"],
+["نَسْر","گدھ؛ عقاب","جانور","عام طور پر گدھ کو کہتے ہیں؛ فصیح عربی میں عقاب کے لیے عُقَاب ہے","ن س ر","نُسُور","اسم"],
+["صَقْر","باز","جانور","","ص ق ر","صُقُور","اسم"],
+["عُقَاب","عقاب","جانور","","ع ق ب","عِقْبَان","اسم"],
+["غُرَاب","کوّا","جانور","","غ ر ب","غِرْبَان","اسم"],
+["بَبَّغَاء","طوطا","جانور","","ب غ و","—","اسم"],
+["طَاوُوس","مور","جانور","","ط و س","طَوَاوِيس","اسم"],
+["دَجَاجَة","مرغی","جانور","","د ج ج","دَجَاج","اسم"],
+["سَمَكَة","مچھلی","جانور","","س م ك","سَمَك","اسم"],
+["ضُفْدَع","مینڈک","جانور","","ض ف د ع","ضَفَادِع","اسم"],
+
+["طَعَام","کھانا","کھانا پینا","","ط ع م","أَطْعِمَة","اسم"],
+["شَرَاب","مشروب؛ پینے کی چیز","کھانا پینا","","ش ر ب","أَشْرِبَة","اسم"],
+["لَحْم","گوشت","کھانا پینا","","ل ح م","لُحُوم","اسم"],
+["لَبَن","دودھ","کھانا پینا","فصیح عربی میں دودھ؛ شام اور شمالی افریقہ کی بولیوں میں دہی یا چھاچھ کے لیے بھی بولتے ہیں","ل ب ن","—","اسم"],
+["حَلِيب","دودھ","کھانا پینا","","ح ل ب","—","اسم"],
+["عَسَل","شہد","کھانا پینا","","ع س ل","—","اسم"],
+["سُكَّر","چینی","کھانا پینا","","س ك ر","—","اسم"],
+["مِلْح","نمک","کھانا پینا","","م ل ح","أَمْلَاح","اسم"],
+["زَيْت","تیل","کھانا پینا","","ز ي ت","زُيُوت","اسم"],
+["سَمْن","گھی","کھانا پینا","","س م ن","—","اسم"],
+["زُبْدَة","مکھن","کھانا پینا","","ز ب د","زُبَد","اسم"],
+["جُبْن","پنیر","کھانا پینا","","ج ب ن","أَجْبَان","اسم"],
+["بَيْضَة","انڈا","کھانا پینا","","ب ي ض","بَيْض","اسم"],
+["أُرُز","چاول","کھانا پینا","","أ ر ز","—","اسم"],
+["قَمْح","گندم","کھانا پینا","","ق م ح","—","اسم"],
+["شَعِير","جو","کھانا پینا","","ش ع ر","—","اسم"],
+["ذُرَة","مکئی","کھانا پینا","","ذ ر ر","—","اسم"],
+["عَدَس","مسور","کھانا پینا","","ع د س","—","اسم"],
+["فُول","باقلا","کھانا پینا","","ف و ل","—","اسم"],
+["حُمُّص","چنا","کھانا پینا","","ح م ص","—","اسم"],
+["خُضَار","سبزیاں","کھانا پینا","اجتماعی لفظ","خ ض ر","—","اسم"],
+["فَاكِهَة","پھل","کھانا پینا","","ف ك ه","فَوَاكِه","اسم"],
+["تُفَّاح","سیب","کھانا پینا","","ت ف ح","—","اسم"],
+["مَوْز","کیلا","کھانا پینا","","م و ز","—","اسم"],
+["بُرْتُقَال","مالٹا؛ سنگترہ","کھانا پینا","","ب ر ت ق ل","—","اسم"],
+["عِنَب","انگور","کھانا پینا","","ع ن ب","أَعْنَاب","اسم"],
+["تَمْر","کھجور","کھانا پینا","","ت م ر","—","اسم"],
+["رُطَب","تازہ پکی ہوئی کھجور","کھانا پینا","","ر ط ب","—","اسم"],
+["رُمَّان","انار","کھانا پینا","","ر م ن","—","اسم"],
+["تِين","انجیر","کھانا پینا","","ت ي ن","—","اسم"],
+["زَيْتُون","زیتون","کھانا پینا","","ز ي ت","—","اسم"],
+["بِطِّيخ","تربوز","کھانا پینا","","ب ط خ","—","اسم"],
+["خَوْخ","آڑو","کھانا پینا","","خ و خ","—","اسم"],
+["لَيْمُون","لیموں","کھانا پینا","","ل م ن","—","اسم"],
+["بَصَل","پیاز","کھانا پینا","","ب ص ل","بُصَل","اسم"],
+["ثُوم","لہسن","کھانا پینا","","ث و م","—","اسم"],
+["بَطَاطَا","آلو","کھانا پینا","","ب ط ط","بَطَاطِس","اسم"],
+["طَمَاطِم","ٹماٹر","کھانا پینا","اجتماعی لفظ","ط م م","—","اسم"],
+["جَزَر","گاجر","کھانا پینا","","ج ز ر","—","اسم"],
+["خِيَار","کھیرا","کھانا پینا","","خ ي ر","—","اسم"],
+
+["صَلَاة","نماز","دین و عبادت","","ص ل و","صَلَوَات","اسم"],
+["زَكَاة","زکوٰۃ","دین و عبادت","","ز ك و","زَكَوَات","اسم"],
+["صَوْم","روزہ","دین و عبادت","","ص و م","—","اسم"],
+["حَجّ","حج","دین و عبادت","","ح ج ج","حِجَج","اسم"],
+["عُمْرَة","عمرہ","دین و عبادت","","ع م ر","عُمَر","اسم"],
+["وُضُوء","وضو","دین و عبادت","","و ض أ","—","اسم"],
+["غُسْل","غسل؛ نہانا","دین و عبادت","","غ س ل","غُسُل","اسم"],
+["قِبْلَة","قبلہ","دین و عبادت","","ق ب ل","—","اسم"],
+["مَسْجِد","مسجد","دین و عبادت","","س ج د","مَسَاجِد","اسم"],
+["مِحْرَاب","محراب","دین و عبادت","","ح ر ب","مَحَارِيب","اسم"],
+["مِنْبَر","منبر","دین و عبادت","","ن ب ر","مَنَابِر","اسم"],
+["أَذَان","اذان","دین و عبادت","","أ ذ ن","—","اسم"],
+["إِقَامَة","اقامت (تکبیر)","دین و عبادت","","ق و م","—","اسم"],
+["إِمَام","امام؛ پیشوا","دین و عبادت","","ا م م","أَئِمَّة","اسم"],
+["مُؤَذِّن","اذان دینے والا","دین و عبادت","","أ ذ ن","مُؤَذِّنُون","اسم"],
+["قُرْآن","قرآن","دین و عبادت","","ق ر أ","—","اسم"],
+["سُورَة","سورت","دین و عبادت","","س و ر","سُوَر","اسم"],
+["آيَة","آیت؛ نشانی","دین و عبادت","","أ ي ي","آيَات","اسم"],
+["حَدِيث","حدیث؛ بات","دین و عبادت","","ح د ث","أَحَادِيث","اسم"],
+["سُنَّة","سنت؛ طریقہ","دین و عبادت","","س ن ن","سُنَن","اسم"],
+["فَرْض","فرض؛ لازم","دین و عبادت","","ف ر ض","فُرُوض","اسم"],
+["وَاجِب","واجب؛ لازم","دین و عبادت","","و ج ب","وَاجِبَات","اسم"],
+["نَفْل","نفل؛ زائد عبادت","دین و عبادت","","ن ف ل","نَوَافِل","اسم"],
+["دُعَاء","دعا","دین و عبادت","","د ع و","أَدْعِيَة","اسم"],
+["ذِكْر","ذکر؛ یاد کرنا","دین و عبادت","","ذ ك ر","أَذْكَار","اسم"],
+["تَسْبِيح","تسبیح؛ اللہ کی پاکی بیان کرنا","دین و عبادت","","س ب ح","—","اسم"],
+["تَوْبَة","توبہ","دین و عبادت","","ت و ب","—","اسم"],
+["صَبْر","صبر","دین و عبادت","","ص ب ر","—","اسم"],
+["شُكْر","شکر","دین و عبادت","","ش ك ر","—","اسم"],
+["إِيمَان","ایمان","دین و عبادت","","أ م ن","—","اسم"],
+["إِسْلَام","اسلام","دین و عبادت","","س ل م","—","اسم"],
+["تَقْوَى","تقویٰ؛ پرہیزگاری","دین و عبادت","","و ق ي","—","اسم"],
+["جَنَّة","جنت؛ باغ","دین و عبادت","","ج ن ن","جَنَّات","اسم"],
+["نَار","آگ؛ جہنم","دین و عبادت","","ن و ر","نِيرَان","اسم"],
+["مَلَك","فرشتہ؛ بادشاہ","دین و عبادت","مَلَك (زبر کے ساتھ) فرشتہ، مَلِك (زیر کے ساتھ) بادشاہ","م ل ك","مَلَائِكَة","اسم"],
+["نَبِيّ","نبی","دین و عبادت","","ن ب أ","أَنْبِيَاء","اسم"],
+["رَسُول","رسول؛ قاصد","دین و عبادت","","ر س ل","رُسُل","اسم"],
+["صَحَابِيّ","صحابی","دین و عبادت","","ص ح ب","صَحَابَة","اسم"],
+["قِيَامَة","قیامت","دین و عبادت","","ق و م","قِيَامَات","اسم"],
+["حَلَال","حلال","دین و عبادت","","ح ل ل","—","صفت"],
+
+["ذَهَبَ","جانا","افعال","","ذ ه ب","—","فعل"],
+["جَاءَ","آنا","افعال","","ج ي ء","—","فعل"],
+["قَامَ","کھڑا ہونا","افعال","","ق و م","—","فعل"],
+["جَلَسَ","بیٹھنا","افعال","","ج ل س","—","فعل"],
+["نَامَ","سونا","افعال","","ن و م","—","فعل"],
+["أَكَلَ","کھانا کھانا","افعال","","أ ك ل","—","فعل"],
+["شَرِبَ","پینا","افعال","","ش ر ب","—","فعل"],
+["كَتَبَ","لکھنا","افعال","","ك ت ب","—","فعل"],
+["قَرَأَ","پڑھنا","افعال","","ق ر أ","—","فعل"],
+["سَمِعَ","سننا","افعال","","س م ع","—","فعل"],
+["نَظَرَ","دیکھنا","افعال","","ن ظ ر","—","فعل"],
+["رَأَى","دیکھنا","افعال","","ر أ ي","—","فعل"],
+["قَالَ","کہنا","افعال","","ق و ل","—","فعل"],
+["عَرَفَ","جاننا؛ پہچاننا","افعال","","ع ر ف","—","فعل"],
+["فَهِمَ","سمجھنا","افعال","","ف ه م","—","فعل"],
+["فَتَحَ","کھولنا","افعال","","ف ت ح","—","فعل"],
+["أَغْلَقَ","بند کرنا","افعال","","غ ل ق","—","فعل"],
+["دَخَلَ","داخل ہونا؛ اندر جانا","افعال","","د خ ل","—","فعل"],
+["خَرَجَ","نکلنا","افعال","","خ ر ج","—","فعل"],
+["رَجَعَ","لوٹنا؛ واپس آنا","افعال","","ر ج ع","—","فعل"],
+["فَعَلَ","کرنا","افعال","","ف ع ل","—","فعل"],
+["عَمِلَ","کام کرنا","افعال","","ع م ل","—","فعل"],
+["أَخَذَ","لینا","افعال","","أ خ ذ","—","فعل"],
+["أَعْطَى","دینا","افعال","","ع ط و","—","فعل"],
+["وَضَعَ","رکھنا","افعال","","و ض ع","—","فعل"],
+["حَمَلَ","اٹھانا","افعال","","ح م ل","—","فعل"],
+["رَكِبَ","سوار ہونا","افعال","","ر ك ب","—","فعل"],
+["مَشَى","چلنا","افعال","","م ش ي","—","فعل"],
+["جَرَى","دوڑنا؛ بہنا","افعال","","ج ر ي","—","فعل"],
+["ضَحِكَ","ہنسنا","افعال","","ض ح ك","—","فعل"],
+["بَكَى","رونا","افعال","","ب ك ي","—","فعل"],
+["أَحَبَّ","پسند کرنا؛ محبت کرنا","افعال","","ح ب ب","—","فعل"],
+["كَرِهَ","ناپسند کرنا","افعال","","ك ر ه","—","فعل"],
+["طَلَبَ","مانگنا؛ طلب کرنا","افعال","","ط ل ب","—","فعل"],
+["سَأَلَ","پوچھنا","افعال","","س أ ل","—","فعل"],
+["أَجَابَ","جواب دینا","افعال","","ج و ب","—","فعل"],
+["سَاعَدَ","مدد کرنا","افعال","","س ع د","—","فعل"],
+["وَجَدَ","پانا","افعال","","و ج د","—","فعل"],
+["ضَرَبَ","مارنا","افعال","","ض ر ب","—","فعل"],
+["حَفِظَ","یاد کرنا؛ حفاظت کرنا","افعال","","ح ف ظ","—","فعل"],
+
+["أَحْمَر","سرخ؛ لال","وقت، رنگ، گنتی","","ح م ر","حُمْر","صفت"],
+["أَزْرَق","نیلا","وقت، رنگ، گنتی","","ز ر ق","زُرْق","صفت"],
+["أَخْضَر","سبز","وقت، رنگ، گنتی","","خ ض ر","خُضْر","صفت"],
+["أَصْفَر","پیلا؛ زرد","وقت، رنگ، گنتی","","ص ف ر","صُفْر","صفت"],
+["أَبْيَض","سفید","وقت، رنگ، گنتی","","ب ي ض","بِيض","صفت"],
+["أَسْوَد","کالا؛ سیاہ","وقت، رنگ، گنتی","","س و د","سُود","صفت"],
+["بُنِّيّ","بھورا","وقت، رنگ، گنتی","","ب ن ي","—","صفت"],
+["سَبْت","ہفتہ (دن)","وقت، رنگ، گنتی","","س ب ت","—","اسم"],
+["أَحَد","اتوار","وقت، رنگ، گنتی","","و ح د","—","اسم"],
+["اِثْنَيْن","پیر","وقت، رنگ، گنتی","","ث ن ي","—","اسم"],
+["ثُلَاثَاء","منگل","وقت، رنگ، گنتی","","ث ل ث","—","اسم"],
+["أَرْبِعَاء","بدھ","وقت، رنگ، گنتی","","ر ب ع","—","اسم"],
+["خَمِيس","جمعرات","وقت، رنگ، گنتی","","خ م س","—","اسم"],
+["جُمُعَة","جمعہ","وقت، رنگ، گنتی","","ج م ع","—","اسم"],
+["يَوْم","دن","وقت، رنگ، گنتی","","ي و م","أَيَّام","اسم"],
+["أُسْبُوع","ہفتہ (سات دن)","وقت، رنگ، گنتی","","س ب ع","أَسَابِيع","اسم"],
+["شَهْر","مہینہ","وقت، رنگ، گنتی","","ش ه ر","شُهُور","اسم"],
+["عَام","سال","وقت، رنگ، گنتی","","ع و م","أَعْوَام","اسم"],
+["صَبَاح","صبح","وقت، رنگ، گنتی","","ص ب ح","—","اسم"],
+["ظُهْر","دوپہر؛ ظہر","وقت، رنگ، گنتی","","ظ ه ر","—","اسم"],
+["عَصْر","سہ پہر؛ عصر","وقت، رنگ، گنتی","","ع ص ر","عُصُور","اسم"],
+["مَسَاء","شام","وقت، رنگ، گنتی","","—","—","اسم"],
+["لَيْل","رات","وقت، رنگ، گنتی","","ل ي ل","لَيَالٍ","اسم"],
+["نَهَار","دن کا وقت","وقت، رنگ، گنتی","","ن ه ر","—","اسم"],
+["فَجْر","فجر؛ صبح صادق","وقت، رنگ، گنتی","","ف ج ر","—","اسم"],
+["سَاعَة","گھنٹہ؛ گھڑی","وقت، رنگ، گنتی","","س و ع","سَاعَات","اسم"],
+["دَقِيقَة","منٹ","وقت، رنگ، گنتی","","د ق ق","دَقَائِق","اسم"],
+["أَمْس","گزرا ہوا کل","وقت، رنگ، گنتی","","—","—","ظرف"],
+["غَد","آنے والا کل","وقت، رنگ، گنتی","","غ د و","—","ظرف"],
+["اَلْآن","اب","وقت، رنگ، گنتی","","—","—","ظرف"],
+["وَاحِد","ایک","وقت، رنگ، گنتی","","و ح د","—","اسم"],
+["اِثْنَان","دو","وقت، رنگ، گنتی","","ث ن ي","—","اسم"],
+["ثَلَاثَة","تین","وقت، رنگ، گنتی","","ث ل ث","—","اسم"],
+["أَرْبَعَة","چار","وقت، رنگ، گنتی","","ر ب ع","—","اسم"],
+["خَمْسَة","پانچ","وقت، رنگ، گنتی","","خ م س","—","اسم"],
+["سِتَّة","چھ","وقت، رنگ، گنتی","","س د س","—","اسم"],
+["سَبْعَة","سات","وقت، رنگ، گنتی","","س ب ع","—","اسم"],
+["ثَمَانِيَة","آٹھ","وقت، رنگ، گنتی","","ث م ن","—","اسم"],
+["تِسْعَة","نو","وقت، رنگ، گنتی","","ت س ع","—","اسم"],
+["عَشَرَة","دس","وقت، رنگ، گنتی","","ع ش ر","—","اسم"]
 ];
-const clean = s => s.replace(/[ً-ْٰ]/g,"")
+
+const $ = id => document.getElementById(id);
+const clean = s => s.replace(/[ً-ْٰـ]/g,"")
   .replace(/[أإآ]/g,"ا").replace(/[كک]/g,"ك").replace(/[يىی]/g,"ي")
   .replace(/[ہهة]/g,"ه").trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const num = "۱۲۳۴۵۶۷۸۹";
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e) { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+};
+let fav = store.get("fav", []);
+let recent = store.get("recent", []);
+let tab = "سب";
+let dir = store.get("dir", "ar");
+if (dir !== "ar" && dir !== "ur") dir = "ar";
+let fs = store.get("fs", 1);
+if (typeof fs !== "number") fs = 1;
+const applyFs = () => document.documentElement.style.setProperty("--fs", fs);
+
+const ORDER = "ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقكلمنوهءي";
+const idx = ch => { const i = ORDER.indexOf(ch); return i < 0 ? 99 : i; };
+const cmp = (x, y) => {
+  for (let i = 0; i < Math.min(x.length, y.length); i++)
+    if (x[i] !== y[i]) return idx(x[i]) - idx(y[i]);
+  return x.length - y.length;
+};
+const syn = w => {
+  const m = w[1].split("؛").map(x => x.trim());
+  return words.filter(x => x !== w && x[2] === w[2] && x[1].split("؛").some(y => m.includes(y.trim())));
+};
+const star = a => `<button class="star" data-fav="${esc(a)}" aria-label="پسندیدہ">${fav.includes(a) ? "★" : "☆"}</button>`;
+const withFatha = r => r.split(" ").map(l => l === "—" ? l : l + "\u064E").join(" ");
+const meta = w => `<div class="meta">قسم: ${esc(w[6])} · جڑ: <span lang="ar">${esc(withFatha(w[4]))}</span></div>`;
+const pl = w => w[5] === "—" ? "" : ` <span class="jm">ج</span> <span class="pl" lang="ar">${esc(w[5])}</span>`;
+
+function arCards(found){
+  return found.map(w => {
+    const [a, u, , n] = w;
+    const ms = u.split("؛").map(x => x.trim());
+    const mean = ms.length > 1 ? ms.map((x, i) => num[i] + ". " + esc(x)).join("&nbsp;&nbsp;") : esc(u);
+    const sy = syn(w);
+    return `<div class="card"><div class="top"><div class="txt"><div class="gold" lang="ar">${esc(a)}${pl(w)}</div>${meta(w)}</div>${star(a)}</div>`
+      + `<div class="mean">${mean}</div>`
+      + (n ? `<div class="note">${esc(n)}</div>` : "")
+      + (sy.length ? `<div class="syn">ہم معنی: ${sy.map(x => `<button class="chip" data-go="${esc(x[0])}" lang="ar">${esc(x[0])}</button>`).join("")}</div>` : "")
+      + `</div>`;
+  }).join("");
+}
+
+function urCards(groups){
+  return groups.map(([m, ws]) => `<div class="card"><div class="gold" lang="ur">${esc(m)}</div>`
+    + ws.map(w => `<div class="ar"><div class="top"><div class="txt"><div class="ans" lang="ar">${esc(w[0])}${pl(w)}</div>${meta(w)}${w[3] ? `<div class="note">${esc(w[3])}</div>` : ""}</div>${star(w[0])}</div></div>`).join("")
+    + `</div>`).join("");
+}
+
+function saveRecent(){
+  const v = $("q").value.trim();
+  if (v.length < 2) return;
+  recent = [v, ...recent.filter(x => x !== v)].slice(0, 5);
+  store.set("recent", recent);
+}
+
+function show(){
+  const raw = $("q").value.trim();
+  const t = clean(raw);
+  const ok = w => tab === "سب" || w[2] === tab || (tab === "★ پسندیدہ" && fav.includes(w[0]));
+
+  $("dir").innerHTML = [["ar", "عربی ← اردو"], ["ur", "اردو ← عربی"]]
+    .map(([k, l]) => `<button class="${k === dir ? "on" : ""}" data-dir="${k}">${l}</button>`).join("");
+  $("tabs").innerHTML = ["سب", "★ پسندیدہ", ...new Set(words.map(w => w[2]))]
+    .map(c => `<button class="${c === tab ? "on" : ""}" data-tab="${esc(c)}">${esc(c)}</button>`).join("");
+  $("recent").innerHTML = (!t && recent.length && document.activeElement === $("q"))
+    ? `<span class="lbl">حالیہ تلاش:</span>` + recent.map(x => `<button class="chip" data-recent="${esc(x)}">${esc(x)}</button>`).join("")
+    : "";
+
+  let html = "";
+  if (dir === "ar") {
+    const found = words.filter(w => ok(w) && clean(w[0]).includes(t));
+    const rank = w => (!t || clean(w[0]).startsWith(t)) ? 0 : 1;
+    found.sort((x, y) => rank(x) - rank(y) || cmp(clean(x[0]), clean(y[0])));
+    html = arCards(found);
+  } else {
+    const groups = new Map();
+    words.filter(ok).forEach(w => w[1].split("؛").map(x => x.trim()).forEach(m => {
+      if (clean(m).includes(t)) { if (!groups.has(m)) groups.set(m, []); groups.get(m).push(w); }
+    }));
+    const list = [...groups.entries()];
+    const rank = m => (!t || clean(m).startsWith(t)) ? 0 : 1;
+    list.sort((x, y) => rank(x[0]) - rank(y[0]) || cmp(clean(x[0]), clean(y[0])));
+    html = urCards(list);
+  }
+
+  if (!html) {
+    if (!t && tab === "★ پسندیدہ") html = `<div class="card nf">ابھی کوئی پسندیدہ لفظ نہیں</div>`;
+    else if (!t) html = `<div class="card nf">اس زمرے میں کوئی لفظ نہیں</div>`;
+    else html = `<div class="card nf">"${esc(raw)}" نہیں ملا<br><button class="send" id="send">یہ لفظ منگوائیں</button></div>`;
+  }
+  $("list").innerHTML = html;
+
+  const d = words[Math.floor(Date.now() / 86400000) % words.length];
+  $("day").innerHTML = `آج کا لفظ: <span lang="ar">${esc(d[0])}</span> = ${esc(d[1].split("؛")[0])}`;
+}
+
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSe5qfi27x342Vz-bvY6CdGeB7UVt8o-qf9QC7Hlg7exlaGrjw/formResponse";
+const FB_ENTRY = "entry.947438902";
+async function sendFeedback(btn){
+  const text = $("fbText").value.trim();
+  if (!text) return;
+  btn.disabled = true;
+  try {
+    await fetch(FORM, {method: "POST", mode: "no-cors", body: new URLSearchParams({[FB_ENTRY]: text})});
+    btn.textContent = "✓ شکریہ، آپ کی رائے مل گئی";
+    $("fbText").value = "";
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = "انٹرنیٹ چیک کریں";
+  }
+}
 async function send(btn){
   const word = $("q").value.trim();
   if (!word) return;
   btn.disabled = true;
   try {
-    await fetch(FORM, {method:"POST", mode:"no-cors", body:new URLSearchParams({"entry.1499351968": word})});
+    await fetch(FORM, {method: "POST", mode: "no-cors", body: new URLSearchParams({"entry.1499351968": word})});
     btn.textContent = "✓ شکریہ";
-  } catch(e) {
+  } catch (e) {
     btn.disabled = false;
     btn.textContent = "انٹرنیٹ چیک کریں";
   }
 }
-const $ = id => document.getElementById(id);
-let fav = [], tab = "سب";
-try { fav = JSON.parse(localStorage.getItem("fav")) || []; } catch(e) {}
-function show(){
-  const t = clean($("q").value);
-  $("tabs").innerHTML = ["سب","★ پسندیدہ",...new Set(words.map(w=>w[2]))]
-    .map(c => `<button class="${c===tab?"on":""}" data-tab="${c}">${c}</button>`).join("");
-  const found = words.filter(([a,u,c]) =>
-    (tab==="سب" || c===tab || (tab==="★ پسندیدہ" && fav.includes(a))) &&
-    (clean(a).includes(t) || clean(u).includes(t)));
-  $("list").innerHTML = found.map(([a,u]) =>
-    `<div class="w"><b lang="ar">${a}</b><span>${u}</span><button class="star" data-fav="${a}">${fav.includes(a)?"★":"☆"}</button></div>`
-  ).join("") || '<div class="w"><span>کوئی لفظ نہیں ملا</span>' + (t && tab==="سب" ? '<button class="send" id="send">یہ لفظ بھیجیں</button>' : '') + '</div>';
-}
-const d = words[Math.floor(Date.now()/86400000) % words.length];
-$("day").textContent = `آج کا لفظ: ${d[0]} = ${d[1]}`;
+
 $("q").addEventListener("input", show);
+$("q").addEventListener("focus", show);
+$("q").addEventListener("blur", () => setTimeout(show, 200));
+$("recent").addEventListener("mousedown", e => e.preventDefault());
+$("q").addEventListener("change", saveRecent);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") { saveRecent(); show(); } });
 document.addEventListener("click", e => {
-  if (e.target.id === "send") return send(e.target);
-  const {tab: c, fav: f} = e.target.dataset;
-  if (c) tab = c;
-  if (f) {
-    fav = fav.includes(f) ? fav.filter(x=>x!==f) : [...fav, f];
-    try { localStorage.setItem("fav", JSON.stringify(fav)); } catch(e) {}
-  }
-  if (c || f) show();
+  const el = e.target.closest("button");
+  if (!el) return;
+  const ds = el.dataset;
+  if (el.id === "send") return send(el);
+  if (el.id === "menuBtn") { const m = $("menu"); m.style.display = m.style.display === "none" ? "flex" : "none"; return; }
+  if (el.id === "fbBtn") { $("menu").style.display = "none"; const b = $("fbBox"); b.style.display = b.style.display === "none" ? "block" : "none"; return; }
+  if (el.id === "fbSend") { el.disabled = false; el.textContent = "رائے بھیجیں"; return sendFeedback(el); }
+  if (ds.tab !== undefined) tab = ds.tab;
+  else if (ds.dir !== undefined) { dir = ds.dir; store.set("dir", dir); }
+  else if (ds.fav !== undefined) { fav = fav.includes(ds.fav) ? fav.filter(x => x !== ds.fav) : [...fav, ds.fav]; store.set("fav", fav); }
+  else if (ds.go !== undefined) { dir = "ar"; store.set("dir", dir); tab = "سب"; $("q").value = ds.go; window.scrollTo(0, 0); }
+  else if (ds.recent !== undefined) { $("q").value = ds.recent; }
+  else if (ds.fs !== undefined) { fs = Math.min(1.5, Math.max(0.85, +(fs + (+ds.fs) * 0.1).toFixed(2))); store.set("fs", fs); applyFs(); }
+  else return;
+  show();
 });
+
+applyFs();
 show();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
