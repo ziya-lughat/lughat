@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ضیاء لغت</title>
+<title>ضیاء عربی و اردو لغت</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1f6048">
 <style>
@@ -70,13 +70,13 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:1rem .5rem 
 <div class="tabs" id="tabs"></div>
 <div class="day" id="day"></div>
 <div id="list"></div>
-<div class="upd" id="upd"><div class="updbox"><div class="gold" style="font-size:1.4rem">نئے الفاظ اور تبدیلیاں آئی ہیں</div><p id="updText"></p><button class="send" id="updYes">ٹھیک ہے</button><button class="ghost" id="updNo">ابھی نہیں</button></div></div>
+<div class="upd" id="upd"><div class="updbox"><div class="gold" style="font-size:1.4rem">نئے الفاظ اور تبدیلیاں آئی ہیں</div><p>نئی تبدیلیاں آئی ہیں</p><button class="send" id="updYes">ٹھیک ہے</button><button class="ghost" id="updNo">ابھی نہیں</button></div></div>
 <footer>ورژن 1.2 · یہ لغت ابھی ابتدائی ہے۔ کچھ معلومات (حرکات، جڑ، جمع) کی تصدیق باقی ہے۔</footer>
 </main>
 <script>
 // [عربی, اردو (؛ سے الگ), قسم, وضاحت, جڑ, جمع, قسم کا نام]
 const words = [
-["كِتَاب","کتاب","تعلیم","","كَ ت ب","كُتُب","اسم"],
+["كِتَاب","کتاب","تعلیم","","ك ت ب","كُتُب","اسم"],
 ["قَلَم","قلم","تعلیم","","ق ل م","أَقْلَام","اسم"],
 ["مَدْرَسَة","مدرسہ؛ اسکول","تعلیم","","د ر س","مَدَارِس","اسم"],
 ["مُعَلِّم","استاد","تعلیم","","ع ل م","مُعَلِّمُون","اسم"],
@@ -309,8 +309,7 @@ const words = [
 ];
 
 const $ = id => document.getElementById(id);
-const APP_VERSION = "1.3";
-const WHATS_NEW = "۲۰۰ نئے الفاظ، ہر لفظ کی جڑ اور جمع، پوری حرکات، اور اپنی رائے بھیجنے کا بٹن";
+const APP_VERSION = "1.2";
 const clean = s => s.replace(/[ً-ْٰـ]/g,"")
   .replace(/[أإآ]/g,"ا").replace(/[كک]/g,"ك").replace(/[يىی]/g,"ي")
   .replace(/[ہهة]/g,"ه").trim();
@@ -452,7 +451,7 @@ document.addEventListener("click", e => {
   if (!el) return;
   const ds = el.dataset;
   if (el.id === "send") return send(el);
-  if (el.id === "updYes") { store.set("seenVer", APP_VERSION); location.reload(); return; }
+  if (el.id === "updYes") { store.set("seenVer", APP_VERSION); location.href = "./?v=" + APP_VERSION; return; }
   if (el.id === "updNo") { $("upd").style.display = "none"; return; }
   if (el.id === "menuBtn") { const m = $("menu"); m.style.display = m.style.display === "none" ? "flex" : "none"; return; }
   if (el.id === "fbBtn") { $("menu").style.display = "none"; const b = $("fbBox"); b.style.display = b.style.display === "none" ? "block" : "none"; return; }
@@ -473,7 +472,6 @@ show();
   const seen = store.get("seenVer", null);
   if (seen === null) { store.set("seenVer", APP_VERSION); return; }
   if (seen === APP_VERSION) return;
-  $("updText").textContent = WHATS_NEW;
   $("upd").style.display = "flex";
 })();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
